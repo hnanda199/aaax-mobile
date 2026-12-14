@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>AAA-X MOBILE | Repair Price List</title>
+<style>
+:root{--navy:#102b50;--blue:#1769aa;--bg:#f3f6fa;--ink:#172334;--muted:#65758a;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Myanmar",sans-serif}
+header{background:linear-gradient(135deg,#102b50,#1769aa);color:white;padding:26px 18px 22px}
+.wrap{max-width:900px;margin:auto}.brand{font-size:25px;font-weight:850;letter-spacing:.5px}.sub{font-size:12px;opacity:.85;letter-spacing:1.2px;margin-top:3px}
+.hero{margin-top:20px;font-size:20px;font-weight:750}.hero small{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:5px}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #19395b0a}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:12px;background:white;color:var(--ink);min-width:0}
+input{width:100%}button{background:var(--navy);color:white;border:0;font-weight:700;cursor:pointer}.secondary{background:#eaf1f8;color:var(--navy)}
+h2{font-size:17px;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.card{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:10px}
+.model{font-weight:800;font-size:16px}.brandtag{font-size:11px;color:var(--blue);font-weight:700}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.price{background:#f4f7fb;border-radius:10px;padding:10px}.price b{display:block;font-size:12px;color:var(--muted);font-weight:600}.price strong{display:block;margin-top:4px;color:var(--navy);font-size:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.admin{display:none}.admin.show{display:block}.adminrow{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:7px;margin:8px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:16px}
+@media(max-width:560px){.controls{grid-template-columns:1fr}.adminrow{grid-template-columns:1fr 1fr}.adminrow input:first-child{grid-column:1/-1}.prices{gap:6px}.price strong{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">AAA-X MOBILE</div><div class="sub">PHONE REPAIR • BUYING & SELLING</div>
+  <div class="hero">ဖုန်းပြုပြင်ရေး ဈေးနှုန်းများ<small>သင့်ဖုန်း Model ကို ရှာပြီး မှန်လဲ / Battery လဲ ဈေးနှုန်းကြည့်နိုင်ပါသည်။</small></div>
+</div></header>
+<main>
+  <section class="panel">
+    <h2>ဖုန်း Model ရှာရန်</h2>
+    <div class="controls">
+      <select id="brand"><option value="">Brand အားလုံး</option><option>Apple</option><option>Samsung</option><option>Xiaomi</option><option>Redmi</option><option>OPPO</option><option>Vivo</option><option>Realme</option><option>Huawei</option></select>
+      <input id="search" placeholder="ဥပမာ - iPhone 11, Redmi Note 12">
+    </div>
+    <div class="hint">ဈေးနှုန်းများသည် ဆိုင်မှ အတည်ပြုထားသော နောက်ဆုံးဈေးနှုန်းဖြစ်ရန် လိုအပ်ပါသည်။</div>
+  </section>
+  <section class="panel"><h2>ပြုပြင်ရေး ဈေးနှုန်းစာရင်း</h2><div id="list"></div><div id="empty" class="hint" style="display:none">ရှာဖွေမှုနှင့် ကိုက်ညီသော Model မရှိသေးပါ။ ဆိုင်ကို ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။</div></section>
+  <section class="panel">
+    <h2>ဆိုင်သို့ ဆက်သွယ်ရန်</h2>
+    <div class="row"><button onclick="callShop()">ဖုန်းခေါ်ရန်</button><button class="secondary" onclick="sharePage()">မျှဝေရန်</button></div>
+    <div class="hint">ဆိုင်ဖုန်း: <a href="tel:09960260500">09 960 260 500</a></div>
+  </section>
+  <section class="panel">
+    <div class="row"><h2 style="margin:0">ဆိုင်ပိုင်ရှင်အတွက်</h2><button class="secondary" style="flex:0 0 auto" onclick="toggleAdmin()">ဈေးနှုန်းပြင်ရန်</button></div>
+    <div id="admin" class="admin">
+      <div id="adminLogin" class="card">
+        <h2 id="loginTitle">Admin Password သတ်မှတ်ရန်</h2>
+        <p class="hint" id="loginHint">ပထမဆုံးအကြိမ် အသုံးပြုရာတွင် ကိုယ်ပိုင် Password တစ်ခု သတ်မှတ်ပါ။</p>
+        <input id="adminPassword" type="password" placeholder="Admin Password ထည့်ရန်" autocomplete="current-password">
+        <div style="height:8px"></div>
+        <button onclick="authenticateAdmin()" id="loginButton">Password အတည်ပြုမည်</button>
+        <p class="hint" id="loginError" style="color:#b42318"></p>
+      </div>
+      <div id="adminTools" style="display:none">
+      <div class="row" style="justify-content:space-between"><strong>Admin ဝင်ထားသည်</strong><button class="secondary" style="flex:0 0 auto" onclick="logoutAdmin()">ထွက်မည်</button></div>
+      <p class="hint">ဈေးနှုန်းပြင်ဆင်မှုများကို လက်ရှိ Browser ထဲတွင်သာ သိမ်းထားပါမည်။ Online Website တင်ပြီး Customer အားလုံးထံ အလိုအလျောက်ပြရန် Server Database ချိတ်ဆက်ရန် လိုအပ်ပါသည်။</p>
+      <div class="adminrow"><input id="newBrand" placeholder="Brand"><input id="newModel" placeholder="Model"><input id="newScreen" placeholder="မှန်လဲဈေး"><input id="newBattery" placeholder="Battery ဈေး"></div>
+      <div class="row"><button onclick="addItem()">Model ထည့်မည်</button><button class="secondary" onclick="exportData()">စာရင်း Export</button><button class="secondary" onclick="resetData()">နမူနာပြန်ထား</button></div>
+      <div id="adminRows"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>AAA-X MOBILE • Price list prototype</footer>
+<script>
+const starter=[
+ {brand:"Apple",model:"iPhone 11 Series",screen:"120,000 ကျပ်",battery:"70,000 ကျပ်"},
+ {brand:"Apple",model:"iPhone 12 Series",screen:"350,000 ကျပ်",battery:"100,000 ကျပ်"},
+ {brand:"Apple",model:"iPhone 13 Series",screen:"450,000 ကျပ်",battery:"150,000 ကျပ်"},
+ {brand:"Apple",model:"iPhone 14 Series",screen:"ဈေးနှုန်းမေးရန်",battery:"ဈေးနှုန်းမေးရန်"},
+ {brand:"Apple",model:"iPhone 15 Series",screen:"ဈေးနှုန်းမေးရန်",battery:"ဈေးနှုန်းမေးရန်"},
+ {brand:"Apple",model:"iPhone 16 Series",screen:"ဈေးနှုန်းမေးရန်",battery:"ဈေးနှုန်းမေးရန်"}
+];
+let items=JSON.parse(localStorage.getItem("aaax_prices")||"null")||starter;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("aaax_prices",JSON.stringify(items));render()}
+function render(){
+ const q=$("search").value.toLowerCase(),b=$("brand").value;
+ const found=items.filter(x=>(!b||x.brand===b)&&(x.model.toLowerCase().includes(q)||x.brand.toLowerCase().includes(q)));
+ $("list").innerHTML=found.map(x=>`<div class="card"><div class="brandtag">${esc(x.brand)}</div><div class="model">${esc(x.model)}</div><div class="prices"><div class="price"><b>မှန်လဲဈေးနှုန်း</b><strong>${esc(x.screen)}</strong></div><div class="price"><b>Battery လဲဈေးနှုန်း</b><strong>${esc(x.battery)}</strong></div></div></div>`).join("");
+ $("empty").style.display=found.length?"none":"block";
+ $("adminRows").innerHTML=items.map((x,i)=>`<div class="adminrow"><input value="${attr(x.model)}" aria-label="Model" onchange="edit(${i},'model',this.value)"><input value="${attr(x.screen)}" aria-label="Screen price" onchange="edit(${i},'screen',this.value)"><input value="${attr(x.battery)}" aria-label="Battery price" onchange="edit(${i},'battery',this.value)"><button class="secondary" onclick="removeItem(${i})">ဖျက်</button></div>`).join("");
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function attr(s){return esc(s)}
+function edit(i,k,v){items[i][k]=v;save()}
+function addItem(){let brand=$("newBrand").value.trim(),model=$("newModel").value.trim();if(!brand||!model){alert("Brand နဲ့ Model ဖြည့်ပါ");return}items.push({brand,model,screen:$("newScreen").value.trim()||"ဈေးနှုန်းမေးရန်",battery:$("newBattery").value.trim()||"ဈေးနှုန်းမေးရန်"});["newBrand","newModel","newScreen","newBattery"].forEach(id=>$(id).value="");save()}
+function removeItem(i){if(confirm("ဒီ Model ကို ဖျက်မှာ သေချာပါသလား။")){items.splice(i,1);save()}}
+function toggleAdmin(){
+ $("admin").classList.toggle("show");
+ if($("admin").classList.contains("show")){
+   const hasPassword=!!localStorage.getItem("aaax_admin_pw");
+   $("loginTitle").textContent=hasPassword?"Admin Password ဖြည့်ပါ":"Admin Password သတ်မှတ်ရန်";
+   $("loginHint").textContent=hasPassword?"ဈေးနှုန်းပြင်ရန် Password ထည့်ပါ။":"ပထမဆုံးအကြိမ် အသုံးပြုရာတွင် ကိုယ်ပိုင် Password တစ်ခု သတ်မှတ်ပါ။ အနည်းဆုံး 6 လုံးထားပါ။";
+   $("loginButton").textContent=hasPassword?"ဝင်မည်":"Password သတ်မှတ်မည်";
+   $("adminPassword").value="";
+   $("adminLogin").style.display="block";
+   $("adminTools").style.display="none";
+   $("loginError").textContent="";
+ }
+}
+function authenticateAdmin(){
+ const pw=$("adminPassword").value;
+ if(pw.length<6){$("loginError").textContent="Password အနည်းဆုံး 6 လုံး ထည့်ပါ။";return}
+ const saved=localStorage.getItem("aaax_admin_pw");
+ if(!saved){
+   localStorage.setItem("aaax_admin_pw",pw);
+   $("loginError").textContent="";
+   showAdminTools();
+ }else if(pw===saved){
+   $("loginError").textContent="";
+   showAdminTools();
+ }else{
+   $("loginError").textContent="Password မှားနေပါတယ်။ ပြန်စမ်းကြည့်ပါ။";
+ }
+}
+function showAdminTools(){
+ $("adminLogin").style.display="none";
+ $("adminTools").style.display="block";
+ render();
+}
+function logoutAdmin(){
+ $("adminTools").style.display="none";
+ $("adminLogin").style.display="block";
+ $("adminPassword").value="";
+ $("loginTitle").textContent="Admin Password ဖြည့်ပါ";
+ $("loginHint").textContent="ဈေးနှုန်းပြင်ရန် Password ထည့်ပါ။";
+ $("loginButton").textContent="ဝင်မည်";
+}
+function resetData(){if(confirm("နမူနာစာရင်းကို ပြန်ထားမလား။")){items=starter.map(x=>({...x}));save()}}
+function exportData(){let blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="aaax-price-list.json";a.click();URL.revokeObjectURL(a.href)}
+function callShop(){location.href="tel:09960260500"}
+function sharePage(){if(navigator.share)navigator.share({title:"AAA-X MOBILE Price List",url:location.href});else alert("Website လင့်ခ်ကို Copy လုပ်ပြီး မျှဝေပါ။")}
+$("search").addEventListener("input",render);$("brand").addEventListener("change",render);render();
+</script>
+</body></html>
